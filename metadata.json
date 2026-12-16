@@ -1,0 +1,6 @@
+{
+  "name": "Booklynn",
+  "description": "Warm Academia reading sanctuary featuring AI-powered book & series discovery, 3D physical bookshelves, and cross-format reading progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

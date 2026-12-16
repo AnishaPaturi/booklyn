@@ -1,0 +1,2158 @@
+# BOOKLYNN — Master Implementation Prompt
+
+## 1. Primary objective
+
+Develop the complete, fully functional Booklynn native mobile application using the supplied HTML prototype as the primary design and interaction reference.
+
+The supplied HTML prototype represents the approved direction for the application, including its theme, screens, layouts, components, animations and interactions.
+
+**The only major visual exception is the bookshelf system.** The bookshelves must be implemented separately according to the original bookshelf requirements and supplied reference videos.
+
+This is an implementation task, not an invitation to redesign the application.
+
+Booklynn must provide one unified, AI-powered reading experience across PDF, EPUB, audiobooks, standard text-to-speech and AI Multi-Voice Narration.
+
+## 2. Technology and repository requirements
+
+- Use the original Booklynn GitHub repository: `AnishaPaturi/Booklynn`.
+- Work from the consolidated main branch after auditing its current state.
+- Use Flutter and Dart for the mobile application.
+- Support both Android and iOS.
+- Use native Swift and Kotlin integrations where required.
+- Retain Railway as the backend hosting platform.
+- Retain Neon PostgreSQL as the database platform.
+- Maintain cross-device synchronization for the same user account.
+- Use Codemagic for cloud-based iOS builds.
+- Support iPhone installation through Sideloadly.
+- Support the seven-day free-signing refresh workflow.
+- Do not require paid Apple Developer membership or App Store publication for core application functionality.
+- Do not convert the application into a PWA, Expo application or HTML WebView wrapper.
+- Do not create another independent Booklynn repository.
+
+Use available Model Context Protocol (MCP) integrations for:
+
+- GitHub repository management.
+- Neon database inspection and migration validation.
+- Railway backend inspection and deployment.
+
+The mobile application must communicate with Railway through authenticated APIs. Do not expose database credentials or AI provider secrets inside Flutter.
+
+The HTML file is a reference implementation. Recreate its approved appearance and behavior using appropriate Flutter components and native platform integrations.
+
+Before making changes, audit the existing repository and identify functionality that can be retained rather than rebuilt.
+
+## 3. Design source of truth
+
+Use the supplied `booklynn_warm_academia_pastel_claymorphism(3).html` file.
+
+Inspect the entire file, including:
+
+- HTML structure.
+- CSS styles and design tokens.
+- JavaScript functions.
+- State management.
+- Screen definitions.
+- Navigation.
+- Animations and transitions.
+- Gesture handling.
+- Dialogs and bottom sheets.
+- Icons and illustrations.
+- Avatar selection.
+- Settings and personalization.
+- Conditional rendering.
+- Light and dark themes.
+- Responsive layouts.
+
+Do not merely inspect screenshots or the initial landing page.
+
+Create a complete inventory of every screen, interaction and component contained within the reference.
+
+Preserve all approved functionality unless an explicit requirement in this prompt supersedes it.
+
+Do not copy demonstration data into actual user accounts. Replace prototype-only behavior with real application logic.
+
+Every button must have a functional action, appropriate feedback, loading behavior, error handling and persistence where applicable.
+
+## 4. Finalized theme
+
+### Warm Academia Pastel Claymorphism — Cozy Sanctuary
+
+The application should feel like a personalized, warm, tactile reading sanctuary.
+
+The design must combine:
+
+- Warm Academia aesthetics.
+- Pastel claymorphism.
+- Editorial typography.
+- Soft sculpted surfaces.
+- Cozy botanical accents.
+- Warm natural materials.
+- Gentle and sophisticated animations.
+
+### Light theme
+
+| Element | Colour |
+|---|---|
+| Main background | #F4EFE6 |
+| Porcelain ivory surfaces | #FBF8F3 |
+| Recessed sand | #EAE2D3 |
+| Warm walnut | #7A4E2E |
+| Antique brass | #C29B47 |
+| Oxblood | #6B2D25 |
+| Forest green | #384F3E |
+| Dark espresso | #241812 |
+| Warm ink | #3A2A22 |
+| Muted taupe | #7A685A |
+| Pastel sage | #D6E0D2 |
+| Dusty rose | #E8CCC4 |
+| Honey cream | #F1E3BF |
+| Powder blue | #DCE5EB |
+| Dusty lavender | #E3DCEC |
+
+### Dark theme
+
+| Element | Colour |
+|---|---|
+| Main background | #18120F |
+| Dark leather surfaces | #241B16 |
+| Recessed surfaces | #1F1713 |
+| Warm borders | #3A2C24 |
+| Dark walnut | #362216 |
+| Aged brass | #B88E38 |
+| Muted oxblood | #A84438 |
+| Soft forest green | #6D8C74 |
+| Candlelight ivory | #F3ECE1 |
+| Soft parchment | #D8CEC0 |
+| Muted stone | #9A8C7C |
+
+Where the approved HTML contains more specific component-level colours or styling, preserve those values.
+
+### Typography
+
+- Newsreader for editorial headings, literary elements and quotes.
+- Inter for general interface text.
+- IBM Plex Mono for statistics, numerical values and timestamps.
+- Independently customizable typography for EPUB and PDF reading.
+
+### Claymorphism requirements
+
+Implement the tactile appearance using Flutter shadows, gradients, clipping, layered surfaces and appropriate custom painting.
+
+Cards should feel softly raised. Inputs should feel recessed. Buttons should compress subtly when pressed.
+
+Avoid excessive shadows, glossy plastic surfaces, generic Material Design appearances, excessive brown colouring and unnecessary glassmorphism.
+
+The application should look intentionally designed rather than like a collection of default Flutter widgets.
+
+## 5. Strict rendering policy
+
+This requirement supersedes all previous instructions concerning 3D rendering.
+
+### Genuine 3D is permitted exclusively for:
+
+1. Bookshelves.
+2. Bookshelf decorations and figurines.
+3. Individual physical book viewing.
+4. Moving books within and between bookshelves.
+
+### Everything else must use 2D or 2.5D.
+
+This includes:
+
+- Splash screen.
+- Landing screen.
+- Login and registration.
+- Onboarding.
+- Avatar selection.
+- Home.
+- Library.
+- Book Details.
+- Search.
+- Audio.
+- Reading experience.
+- TTS controls.
+- Multi-Voice Narration Studio.
+- Reading Activity.
+- Journal.
+- Voice Recorder.
+- Favourites.
+- Trash.
+- Profile.
+- Settings.
+- Statistics.
+- Achievements.
+- Native widgets.
+
+The claymorphism aesthetic must not be confused with actual 3D rendering.
+
+Do not initialize a 3D rendering engine on ordinary application screens.
+
+Native bookshelf widgets may display snapshots of the actual saved 3D bookshelf.
+
+## 6. Application navigation
+
+The bottom navigation bar must contain exactly five items in this order:
+
+1. Home
+2. Library
+3. Bookshelves
+4. Audio
+5. Profile
+
+Additional destinations:
+
+- Reading Activity.
+- Journal.
+- Voice Recorder.
+- Favourites.
+- Trash.
+- Settings.
+
+Preserve the approved navigation styling and secondary navigation interactions from the HTML reference.
+
+Maintain screen state when switching between tabs where appropriate.
+
+Support Android back navigation, iOS navigation gestures and deep linking.
+
+### 6.1 Mandatory book-opening navigation
+
+The navigation behavior must differ depending on where the book is selected.
+
+**From Library:**
+
+Library → Tap book or file → Book Details → Select reading or listening mode.
+
+**From Bookshelves:**
+
+Bookshelves → Tap physical book → Interactive 360° 3D Book Visualization → Details button → Book Details → Select reading or listening mode.
+
+Do not open the 3D visualization when a book is selected from Library.
+
+Do not directly open Book Details when a physical book is selected from the normal bookshelf browsing mode.
+
+Both navigation paths must use the same underlying book record and shared Book Details screen.
+
+The Book Details screen must provide access to:
+
+1. PDF reader.
+2. EPUB reader.
+3. Audiobook player.
+4. Standard TTS.
+5. AI Multi-Voice Narration.
+
+All five modes must share a unified reading position.
+
+## 7. Home screen
+
+Reproduce the approved Home screen from the HTML prototype.
+
+Connect all displayed information to actual user data.
+
+Retain the reference's layout, cards, typography, illustrations, progress indicators and animations.
+
+The Home screen should support:
+
+- Personalized greeting.
+- Currently reading books.
+- Currently listening audiobooks.
+- Continue reading.
+- Continue listening.
+- Continue TTS narration.
+- Continue AI Multi-Voice Narration.
+- Reading streak.
+- Reading goals.
+- Daily activity.
+- Recent books.
+- Reading recommendations.
+- Quick actions.
+- Reading achievements.
+- Personalized dashboard components.
+
+The combined reading activity widget must support pages read, minutes listened and chapters completed as one unified component rather than three unrelated widgets.
+
+Continue Reading and Continue Listening must use the latest synchronized reading position, including progress made in another linked format.
+
+Do not use fabricated progress, statistics or achievements.
+
+## 8. Library
+
+Preserve the Library interface from the approved HTML.
+
+Implement real functionality for:
+
+- All books.
+- Currently reading.
+- To be read.
+- Completed.
+- Did not finish.
+- Rereading.
+- Favourites.
+- Search and filtering.
+- Sorting.
+- Series grouping.
+- Author grouping.
+- Cover and list presentations.
+- Book details.
+- Reading progress.
+- Ratings and reviews.
+- Reading history.
+- Start and completion dates.
+- Multiple rereads.
+- Editing book information.
+
+### 8.1 Book acquisition
+
+Support:
+
+- Title and author search.
+- ISBN search.
+- ISBN camera scanning.
+- Manual book entry.
+- EPUB import.
+- PDF import.
+- Audiobook import.
+- CSV import.
+- Folder scanning.
+- Multiple-file selection.
+
+Folder scanning must detect supported files, extract available metadata, identify duplicates, group related audiobook files and present a review screen before importing.
+
+Never delete or modify the original source files during scanning.
+
+### 8.2 Multiple formats under one book
+
+A single book may contain multiple attached formats.
+
+For example:
+
+- One PDF.
+- One EPUB.
+- One audiobook containing multiple chapter files.
+- Standard TTS configuration.
+- Generated AI Multi-Voice Narration.
+
+These must appear as one book in Library rather than unrelated duplicate books.
+
+Use stable book identifiers and edition-specific format identifiers.
+
+Allow users to attach additional formats to an existing book.
+
+Use metadata extraction, ISBN matching, title and author matching, chapter comparison and AI-assisted verification to identify compatible formats.
+
+Do not automatically merge incompatible editions, translations or abridged versions without sufficient evidence.
+
+When a new compatible format is attached, initiate the cross-format alignment process.
+
+### 8.3 Library book interactions
+
+Tapping a book or attached file in Library must directly open Book Details.
+
+Long-press actions may include:
+
+- Edit.
+- Add to favourites.
+- Change reading status.
+- Attach another format.
+- Add to bookshelf.
+- Move between bookshelves.
+- Remove downloaded file.
+- Delete book.
+
+Preserve all existing reading history when adding or replacing a compatible format.
+
+## 9. Bookshelves — mandatory separate implementation
+
+**Do not use the bookshelf appearance in the supplied HTML as the final bookshelf design.**
+
+The existing HTML bookshelf presentation is a functional reference. Its visual rendering is not the approved final implementation.
+
+Retain useful functional concepts from the prototype, but rebuild the bookshelf renderer according to the supplied bookshelf reference videos and the requirements below.
+
+### 9.1 Genuine physical bookshelf rendering
+
+Build an actual interactive 3D bookshelf environment.
+
+The bookshelf must contain:
+
+- Physical shelf boards.
+- Side panels.
+- Back panels.
+- Realistic shelf depth.
+- Material thickness.
+- Natural wood grain.
+- Realistic lighting.
+- Contact shadows.
+- Physically positioned books.
+- Accurate object occlusion.
+- Decorative objects.
+- Character figurines.
+
+The result must resemble a real miniature personal bookshelf rather than a grid of rectangular cards.
+
+Do not implement the final bookshelf using only CSS-like transforms, flat rectangles, static background images or simulated perspective.
+
+### 9.2 Bookshelf customization
+
+Allow users to:
+
+- Create multiple bookshelves.
+- Rename bookshelves.
+- Delete bookshelves safely.
+- Change the number of shelf levels.
+- Customize shelf dimensions.
+- Select shelf materials.
+- Select wood finishes.
+- Customize back panels.
+- Change lighting.
+- Add or remove decorations.
+- Rearrange books.
+- Customize the shelf arrangement.
+
+Provide undo and redo for editing operations.
+
+### 9.3 Physical book models
+
+Each book must be represented as an individual physical 3D object.
+
+A book model should contain:
+
+- Front cover.
+- Back cover.
+- Spine.
+- Page block.
+- Cover thickness.
+- Binding.
+- Appropriate height, width and depth.
+- Edition-specific artwork where available.
+
+Do not make every book identical in height, thickness or proportions.
+
+Use edition metadata when available. Clearly distinguish estimated dimensions from verified physical dimensions.
+
+### 9.4 Bookshelf display modes
+
+Provide three distinct modes.
+
+**Cover mode**
+
+All books face forward and display their front covers.
+
+**Spine mode**
+
+All books display their spines.
+
+**Hybrid mode**
+
+Allow mixed arrangements of:
+
+- Upright spine-facing books.
+- Front-facing books.
+- Leaning books.
+- Horizontal stacks.
+- Individually rotated books.
+
+The display mode must not accidentally destroy the user's saved custom arrangement.
+
+### 9.5 Moving books
+
+Implement the book-moving interaction from the supplied reference videos.
+
+Users must be able to:
+
+- Select a physical book.
+- Pull it out from its current position.
+- Move it along the shelf.
+- Move it between shelf levels.
+- Move it to another bookshelf.
+- Place it in a horizontal stack.
+- Change its orientation.
+- Return it to its original position.
+- Cancel the movement.
+
+Movement must be smooth and spatially understandable.
+
+Provide collision detection, placement previews, valid placement boundaries and appropriate snapping.
+
+Books must not pass through other books, float unintentionally or disappear during movement.
+
+Save the final position only after a successful placement.
+
+Distinguish normal book selection from explicit bookshelf editing and movement gestures.
+
+### 9.6 Sorting
+
+Support sorting by:
+
+- Title.
+- Author.
+- Series.
+- Reading status.
+- Date added.
+- Reading completion date.
+- Rating.
+- Book height.
+- Book thickness.
+- Actual spine colour.
+- Custom arrangement.
+
+Colour sorting must use the actual dominant colours of spine artwork rather than arbitrarily assigned book colours.
+
+Sorting should animate physical book movement into the resulting positions.
+
+Preserve pinned books and decorations where applicable.
+
+### 9.7 Individual 360° 3D book visualization
+
+When a user taps a physical book on a bookshelf, open a dedicated interactive 3D visualization screen.
+
+This screen must focus on the physical appearance of the selected book.
+
+Display a genuine 3D book model in the centre of the screen.
+
+The user must be able to drag their finger anywhere within the visualization area to rotate the book.
+
+Support:
+
+- Full 360-degree horizontal rotation.
+- Vertical rotation.
+- Continuous finger-controlled movement.
+- Front-cover viewing.
+- Back-cover viewing.
+- Spine viewing.
+- Page-block viewing.
+- Top and bottom edge viewing.
+- Realistic book thickness.
+- Smooth transitions between viewing angles.
+- Zoom where supported.
+
+The user must not be restricted to a fixed collection of front, back and side images.
+
+Use genuine interactive 3D geometry and textures.
+
+Preserve the original edition artwork without applying theme colours over it.
+
+### Details button
+
+Place a small button labelled **Details** at the bottom of the visualization screen.
+
+When tapped:
+
+- Open the shared 2D Book Details screen.
+- Load the same book record.
+- Display all available formats.
+- Display the latest synchronized reading position.
+- Allow opening PDF, EPUB, audiobook, standard TTS or AI Multi-Voice Narration.
+
+Do not automatically open a document or start audio playback merely because the user rotates the book.
+
+Closing the visualization must return the user to the original bookshelf without changing the book's saved placement.
+
+Keep the actual reading interface separate and entirely 2D.
+
+## 10. R02 — Edition-specific spine engine
+
+Implement the previously approved spine acquisition pipeline.
+
+### Method A — Automatic discovery
+
+Use the book title and author to identify the correct edition and ISBN.
+
+Search for genuine:
+
+- Front-cover artwork.
+- Back-cover artwork.
+- Spine artwork.
+- Edition metadata.
+- Series information.
+
+Prefer the correct edition over a visually similar but incorrect edition.
+
+### Method B — Physical book photograph
+
+If automatic discovery fails, allow the user to photograph the physical book spine.
+
+The photograph may include hands, surrounding objects, backgrounds or perspective distortion.
+
+Automatically:
+
+- Detect the spine.
+- Isolate the spine artwork.
+- Remove surrounding backgrounds.
+- Correct perspective.
+- Correct lighting.
+- Correct colour.
+- Normalize the resulting texture.
+- Verify quality and edition compatibility.
+
+### Method C — Internet image or screenshot
+
+Allow the user to upload an internet image, screenshot or cropped photograph containing the spine.
+
+Apply the same extraction and normalization pipeline.
+
+### Method D — Designed spine
+
+If genuine artwork cannot be obtained through the preceding methods, generate a visually appropriate designed spine.
+
+Clearly identify it as a designed representation rather than authentic edition artwork.
+
+### Mandatory consistency
+
+The output of Methods A, B and C must be a clean, flat digital spine texture.
+
+Do not place the entire uploaded photograph onto the book model.
+
+The source of genuine spine artwork should not be visually apparent when books are placed together.
+
+Do not invent obscured artwork or silently substitute an incorrect edition.
+
+Automatically apply the accepted texture to the correct physical book model.
+
+Use AI-assisted series discovery to identify related books and locate matching edition artwork.
+
+## 11. Bookshelf decorations
+
+Support customizable realistic 3D decorative objects, including:
+
+- Plants.
+- Candles.
+- Bookends.
+- Picture frames.
+- Ornaments.
+- Fairy lights.
+- Figurines.
+- Small decorative objects.
+
+Users should be able to move, rotate, resize and reposition decorations.
+
+Objects must respect physical placement boundaries.
+
+Save their positions, orientations, materials and customization settings.
+
+Use AI-assisted interior design to suggest arrangements, materials, lighting and decorations based on the user's preferences.
+
+Allow natural-language instructions to produce actual validated changes to the bookshelf scene.
+
+## 12. Character figurines
+
+Implement a dedicated figurine customization experience.
+
+Users should be able to create or select characters associated with their favourite books and series.
+
+Figurines must resemble realistic miniature collectible figures that could exist on a physical bookshelf.
+
+Do not substitute emojis, flat images, generic geometric shapes or unrelated cartoon characters.
+
+### 12.1 Character generation
+
+Allow the user to provide:
+
+- Book title.
+- Author.
+- Series.
+- Character name.
+- Character description.
+- Optional reference images.
+- Custom appearance instructions.
+
+Use AI to identify available character descriptions and generate an appropriate appearance proposal.
+
+Distinguish verified character descriptions from AI interpretations.
+
+Use a genuine 3D asset-generation or model assembly pipeline.
+
+Generated figurines must contain appropriate meshes, textures, materials and articulated structures where pose editing is required.
+
+A generated 2D character image is not a completed 3D figurine.
+
+### 12.2 Figurine customization
+
+Support:
+
+- Character selection.
+- Appearance customization.
+- Hairstyles.
+- Hair colour.
+- Eye colour.
+- Skin tone.
+- Facial features.
+- Body proportions.
+- Clothing.
+- Footwear.
+- Accessories.
+- Expressions.
+- Body poses.
+- Limb positioning.
+- Standing poses.
+- Sitting poses.
+- Shelf-edge sitting.
+- Legs hanging below shelf edges.
+- Leaning against books.
+- Sitting on book stacks.
+- Holding miniature objects.
+- Character scaling.
+- Rotation.
+- Placement.
+- Undo and redo.
+- Saving multiple versions.
+
+### 12.3 Conversational figurine editing
+
+Users must be able to describe the desired pose and placement using natural language.
+
+Examples:
+
+- “Make him sit on the edge of the second shelf.”
+- “Make her sit next to the book with her legs hanging down.”
+- “Move the figurine to the left of the candle.”
+- “Make the character lean against the book.”
+- “Change the outfit to black.”
+- “Make him hold a miniature book and look towards the window.”
+
+Translate supported instructions into validated scene and pose operations.
+
+Resolve:
+
+- Target figurine.
+- Target shelf.
+- Relative position.
+- Physical support surface.
+- Body pose.
+- Joint adjustments.
+- Orientation.
+- Scale.
+- Appearance changes.
+
+Preview the proposed changes before applying them.
+
+AI must perform actual scene modifications rather than simply describe the requested result.
+
+If a genuine AI or 3D asset-generation provider is unavailable, report the limitation. Do not pretend that a generic placeholder figurine is a successfully generated character.
+
+### 12.4 Figurine persistence
+
+Store:
+
+- Character identity.
+- Associated book or series.
+- Model asset reference.
+- Texture references.
+- Appearance configuration.
+- Pose configuration.
+- Position.
+- Rotation.
+- Scale.
+- Shelf and tier identifiers.
+- Generation provenance.
+- Approved version history.
+
+Synchronize the complete figurine configuration across devices.
+
+## 13. Book Details and Reading Experience
+
+### 13.1 Shared Book Details screen
+
+Use the approved Book Details design from the HTML prototype.
+
+This screen must be shared between Library and Bookshelves.
+
+Display:
+
+- Book cover.
+- Title.
+- Author.
+- Description.
+- ISBN.
+- Edition.
+- Genre.
+- Series.
+- Series position.
+- Page count.
+- Audiobook duration.
+- Reading status.
+- Rating.
+- Review.
+- Start date.
+- Completion date.
+- Reread history.
+- Current chapter.
+- Unified reading progress.
+- Available attached formats.
+
+Implement all existing edit, favourite, delete, review and reading-status controls.
+
+### 13.2 Five reading and listening options
+
+The Book Details screen must provide five distinct options.
+
+| Option | Action |
+|---|---|
+| PDF | Open the attached PDF at the synchronized reading position |
+| EPUB | Open the attached EPUB at the synchronized reading position |
+| Audiobook | Open the original attached audiobook at the corresponding timestamp |
+| Text-to-Speech | Narrate the PDF or EPUB from the synchronized reading position |
+| AI Multi-Voice | Open the AI narration studio or resume previously generated multi-voice narration |
+
+Standard TTS and AI Multi-Voice Narration must be separate features.
+
+Do not hide them exclusively inside Settings or the document reader.
+
+Both must be accessible directly from Book Details.
+
+If a required format is missing, offer the appropriate attach, import or setup action rather than opening a nonfunctional screen.
+
+### 13.3 Format availability and synchronization status
+
+Display whether each format is:
+
+- Available locally.
+- Available in Booklynn cloud storage.
+- Missing.
+- Downloading.
+- Being processed.
+- Synchronized.
+- Partially synchronized.
+- Awaiting alignment.
+
+Allow users to attach additional compatible formats to the same book.
+
+Provide a synchronization status indicator without unnecessarily redesigning the approved Book Details interface.
+
+### 13.4 EPUB and PDF reader
+
+Reproduce the approved reading-related interfaces from the HTML prototype.
+
+Implement:
+
+- EPUB reader.
+- PDF reader.
+- Font customization.
+- Font size.
+- Line spacing.
+- Margins.
+- Reading themes.
+- Chapter navigation.
+- Table of contents.
+- Search within books.
+- Bookmarks.
+- Highlights.
+- Annotations.
+- Dictionary integration where available.
+- Reading progress.
+- Reading sessions.
+- Offline reading.
+- Cross-device reading-position synchronization.
+
+The reader must remain 2D.
+
+Do not render ordinary reading text inside a 3D scene.
+
+### 13.5 Reader interactions
+
+Support:
+
+- Previous and next page.
+- Chapter selection.
+- Page navigation.
+- Text selection.
+- Highlight creation.
+- Quote saving.
+- Note creation.
+- Bookmark creation.
+- TTS playback.
+- Multi-Voice Narration playback.
+- Switching to the original audiobook.
+- Switching between PDF and EPUB.
+
+Every format-switching action must use the unified synchronization engine.
+
+Preserve document anchors for notes, bookmarks and highlights.
+
+## 14. Audio and narration
+
+Preserve the approved Audio interface.
+
+Implement:
+
+- Audiobook library.
+- Audiobook file import.
+- Multiple-file audiobooks.
+- Automatic chapter recognition where supported.
+- Playback controls.
+- Playback speed.
+- Seek controls.
+- Chapter navigation.
+- Sleep timer.
+- Listening progress.
+- Listening history.
+- Offline listening.
+- Background playback.
+- Lock-screen controls.
+- Headphone controls.
+- Audio bookmarks.
+- Timestamped notes.
+
+### 14.1 Original audiobook playback
+
+Support attached MP3, M4A, M4B and compatible audio formats.
+
+Group multiple chapter files under one audiobook.
+
+Recognize embedded chapters and chapter boundaries.
+
+Allow manual correction of chapter order.
+
+When an audiobook is opened, seek to the latest synchronized reading position, even when that position originated in PDF, EPUB, standard TTS or AI Multi-Voice Narration.
+
+### 14.2 Standard Text-to-Speech
+
+Allow the user to listen to a book even when no original audiobook is available.
+
+Use the attached EPUB or extractable PDF text as the narration source.
+
+Support:
+
+- Native device TTS voices.
+- Optional cloud AI narration voices.
+- Male and female voice options.
+- Language selection.
+- Accent selection.
+- Narration speed.
+- Pitch adjustment where supported.
+- Voice preview.
+- Play and pause.
+- Stop.
+- Previous sentence.
+- Next sentence.
+- Repeat sentence.
+- Read selected text.
+- Read current page.
+- Read current chapter.
+- Continue narration.
+- Sleep timer.
+- Background playback.
+- Lock-screen controls.
+- Synchronized text highlighting.
+- Automatic scrolling.
+- Automatic page turning.
+- Automatic chapter advancement.
+- Offline narration using supported device voices.
+
+TTS must begin from the latest synchronized reading position.
+
+Do not restart narration from the beginning of the book unless explicitly requested.
+
+Use genuine text-to-speech engines.
+
+Standard native TTS must remain independently available when an advanced AI provider is unavailable.
+
+### 14.3 AI Multi-Voice Narration
+
+Implement a dedicated AI-powered full-cast narration feature.
+
+This feature must be more advanced than standard single-voice TTS.
+
+The AI system must analyse the actual book text to identify:
+
+- Narrator passages.
+- Individual characters.
+- Dialogue boundaries.
+- Dialogue speakers.
+- Internal monologues.
+- Character-specific speech patterns.
+- Emotional context.
+- Scene transitions.
+- Whispering.
+- Shouting.
+- Appropriate expressive delivery.
+
+Preserve the original book text and narrative order.
+
+Do not rewrite the book or invent additional dialogue.
+
+Assign a distinct, consistent voice to each identified character.
+
+The narrator must have a separate voice where appropriate.
+
+Character voices must remain consistent across chapters.
+
+### 14.4 Multi-Voice Narration Studio
+
+Provide a dedicated 2D interface accessible from Book Details.
+
+Display:
+
+- Narrator.
+- Identified characters.
+- Assigned voices.
+- Voice characteristics.
+- Voice preview controls.
+- Speaker identification confidence where relevant.
+- Narration preferences.
+- Generation status.
+- Previously generated chapters.
+
+Allow users to:
+
+- Automatically assign voices using AI.
+- Manually change character voices.
+- Select narrator voice.
+- Change voice style.
+- Change accent where supported.
+- Adjust narration speed.
+- Enable or disable expressive narration.
+- Preview individual character voices.
+- Preview a complete dialogue scene.
+- Correct incorrect speaker assignments.
+- Regenerate selected sentences or passages.
+- Regenerate individual chapters.
+- Save a voice configuration.
+- Restore previous voice configurations.
+- Reset to AI-recommended voices.
+
+Do not require the user to configure every character manually.
+
+AI should provide a sensible initial configuration that the user can customize.
+
+### 14.5 Expressive narration
+
+Where the selected provider supports it, generate contextually appropriate:
+
+- Emotional delivery.
+- Natural pauses.
+- Dialogue emphasis.
+- Whispered dialogue.
+- Excited dialogue.
+- Sad dialogue.
+- Angry dialogue.
+- Suspenseful narration.
+- Character-specific delivery.
+
+Do not claim expressive narration capabilities that the selected provider does not actually support.
+
+### 14.6 Generation and cost optimization
+
+Do not automatically generate an entire book's multi-voice audiobook when the user has only requested a preview or a single chapter.
+
+Support:
+
+- Short narration previews.
+- Sentence-level generation.
+- Scene-level generation.
+- Chapter-level generation.
+- Optional full-book generation.
+- Background generation.
+- Cancellation.
+- Retry.
+- Resumable generation.
+- Progress reporting.
+- Audio caching.
+- Reuse of previously generated passages.
+
+Generate upcoming passages or chapters in advance where practical to reduce playback interruptions.
+
+Store approved voice assignments so the same character voices can be reused throughout the book and compatible series.
+
+Display relevant processing requirements and costs before expensive generation.
+
+Do not silently trigger expensive cloud generation.
+
+### 14.7 Live read-along mode
+
+Allow simultaneous reading and listening.
+
+Support read-along with:
+
+- Original audiobook.
+- Standard TTS.
+- AI Multi-Voice Narration.
+
+During playback:
+
+- Highlight the currently narrated sentence or word where reliable timing information exists.
+- Scroll to the current passage.
+- Automatically turn pages.
+- Automatically advance chapters.
+- Maintain the synchronized reading position.
+
+When the user selects a sentence, provide an option to begin listening from that sentence.
+
+When the user seeks forward or backward in audio, update the displayed document to the corresponding passage.
+
+Do not use simulated highlighting unrelated to the actual audio.
+
+## 14A. Unified Cross-Format Progress Synchronization Engine
+
+This is a mandatory core Booklynn feature.
+
+All five reading and listening modes must function as different interfaces to the same underlying reading experience.
+
+### 14A.1 Supported modes
+
+1. PDF.
+2. EPUB.
+3. Original audiobook.
+4. Standard TTS.
+5. AI Multi-Voice Narration.
+
+All five modes must synchronize bidirectionally.
+
+### 14A.2 Expected user experience
+
+Example:
+
+A user listens to an audiobook until Chapter 8 at timestamp 03:42:18.
+
+The same book has an attached PDF and EPUB.
+
+When the user opens the PDF, Booklynn must automatically navigate to the corresponding passage in Chapter 8.
+
+When the user opens the EPUB, Booklynn must navigate to the corresponding paragraph or sentence.
+
+If the user continues reading until Chapter 10 and then opens the audiobook, Booklynn must seek to the corresponding audio timestamp in Chapter 10.
+
+If the user starts standard TTS or AI Multi-Voice Narration, narration must begin at the same current passage.
+
+These are illustrative positions. Actual positions must be determined from the attached files.
+
+### 14A.3 Bidirectional synchronization
+
+| Source | Destination | Required behavior |
+|---|---|---|
+| Audiobook | PDF | Open matching page and passage |
+| Audiobook | EPUB | Open matching text location |
+| PDF | Audiobook | Seek to matching audio timestamp |
+| EPUB | Audiobook | Seek to matching audio timestamp |
+| PDF | EPUB | Open matching passage |
+| EPUB | PDF | Open matching passage |
+| Standard TTS | PDF or EPUB | Resume matching narrated passage |
+| PDF or EPUB | Standard TTS | Narrate from current reading position |
+| AI Multi-Voice | PDF or EPUB | Open matching narrated passage |
+| PDF or EPUB | AI Multi-Voice | Resume or generate narration from current passage |
+| Original audiobook | Standard TTS or Multi-Voice | Begin narration at matching passage |
+| Standard TTS or Multi-Voice | Original audiobook | Seek to matching timestamp |
+| Standard TTS | AI Multi-Voice | Continue from matching sentence |
+| AI Multi-Voice | Standard TTS | Continue from matching sentence |
+
+### 14A.4 Shared reading position
+
+Maintain one canonical reading position for each user, book and active reading or rereading session.
+
+The canonical position must represent the actual narrative location rather than merely a percentage.
+
+Store:
+
+- Book ID.
+- Edition ID.
+- Reading session ID.
+- Chapter identifier.
+- Paragraph identifier.
+- Sentence identifier.
+- Text offset.
+- Text anchor.
+- Last active format.
+- Last active device.
+- Last updated timestamp.
+- Position version.
+- Alignment confidence.
+
+Maintain format-specific positions associated with the canonical position.
+
+Do not treat the furthest position ever reached as the current reading position.
+
+The user may intentionally move backwards, reread an earlier chapter or revisit a passage.
+
+Intentional backward movement must synchronize correctly across all five modes.
+
+### 14A.5 AI alignment pipeline
+
+When compatible formats are attached, initiate an alignment process.
+
+For PDF:
+
+- Extract text.
+- Identify pages.
+- Detect chapters.
+- Identify paragraphs.
+- Identify sentences.
+- Use OCR for scanned documents where supported.
+- Map text anchors to actual PDF page coordinates.
+
+For EPUB:
+
+- Extract chapter structure.
+- Identify paragraphs.
+- Identify sentences.
+- Preserve EPUB CFI or equivalent stable anchors.
+- Map text offsets to rendered locations.
+
+For original audiobooks:
+
+- Extract embedded chapter metadata.
+- Identify chapter boundaries.
+- Transcribe audio where required.
+- Obtain timestamped text.
+- Match audio transcript segments to source text.
+- Establish chapter, paragraph and sentence timing.
+
+For standard TTS:
+
+- Use the actual source text.
+- Record narration progress.
+- Use available sentence or word boundary callbacks.
+- Map narration position to source document anchors.
+
+For AI Multi-Voice Narration:
+
+- Preserve source sentence identifiers.
+- Record speaker assignments.
+- Record generated audio segment durations.
+- Record sentence or word timing where available.
+- Map generated audio directly to source text.
+
+Use appropriate AI and deterministic text-matching techniques to construct reliable cross-format alignment.
+
+### 14A.6 Alignment accuracy
+
+Prefer the following hierarchy:
+
+1. Word-level alignment where reliably available.
+2. Sentence-level alignment.
+3. Paragraph-level alignment.
+4. Chapter-level alignment.
+5. User-assisted alignment when automatic matching fails.
+
+Sentence-level synchronization is the principal target.
+
+If exact sentence-level alignment is unavailable but the corresponding chapter is known, navigate to the matching chapter and clearly indicate that chapter-level synchronization is being used.
+
+Do not invent an exact timestamp or page position.
+
+Do not simply match equal percentages across different formats.
+
+### 14A.7 Edition compatibility
+
+Account for:
+
+- Different editions.
+- Different pagination.
+- EPUB reflow.
+- Font-size changes.
+- Audiobook introductions.
+- Narrator credits.
+- Publisher announcements.
+- Prologues.
+- Epilogues.
+- Bonus chapters.
+- Missing chapters.
+- Abridged audiobooks.
+- Alternate translations.
+- Scanned PDF errors.
+- Multiple-file audiobooks.
+
+Do not assume that identical chapter numbers always represent identical content.
+
+Use actual text matching to verify compatibility.
+
+When editions are incompatible, preserve their independent positions and explain the limitation.
+
+### 14A.8 Manual alignment correction
+
+Provide an optional correction workflow.
+
+Allow users to:
+
+- Select a corresponding PDF passage.
+- Select a corresponding EPUB passage.
+- Identify the matching audiobook timestamp.
+- Correct a chapter mapping.
+- Correct an incorrect sentence match.
+- Save a verified synchronization anchor.
+- Reprocess the affected alignment section.
+
+Use confirmed anchors to improve nearby alignment.
+
+Do not discard valid existing alignment data unnecessarily.
+
+### 14A.9 Synchronization triggers
+
+Update the canonical position when the user:
+
+- Turns a page.
+- Changes chapter.
+- Scrolls to a new reading location.
+- Pauses audiobook playback.
+- Seeks within an audiobook.
+- Stops TTS.
+- Pauses AI narration.
+- Switches formats.
+- Closes a reader.
+- Closes an audio player.
+- Backgrounds the application.
+- Reaches a periodic playback checkpoint.
+- Intentionally revisits an earlier passage.
+
+Avoid excessive network requests by batching and debouncing updates.
+
+Preserve the latest local position immediately.
+
+Synchronize with Neon through Railway when connectivity is available.
+
+### 14A.10 Cross-device synchronization
+
+The shared position must synchronize across Android and iOS.
+
+Example:
+
+A user listens to Chapter 8 on an iPhone, pauses playback and later opens the PDF on Android.
+
+The Android application must open the corresponding passage in Chapter 8 after synchronization.
+
+The same behavior must apply to all five modes.
+
+Prevent stale device updates from incorrectly overwriting newer intentional reading-position changes.
+
+### 14A.11 Offline synchronization
+
+Cache:
+
+- Canonical reading position.
+- Chapter mapping.
+- PDF anchors.
+- EPUB anchors.
+- Audiobook timing.
+- Generated narration timing.
+- Alignment confidence.
+
+If the relevant files and alignment data are downloaded, allow format switching offline.
+
+Queue reading-position changes and synchronize them when connectivity returns.
+
+### 14A.12 Statistics integrity
+
+Switching between formats must not duplicate reading history.
+
+If the user reads and listens simultaneously:
+
+- Record the applicable reading and listening activity.
+- Do not count the same elapsed session twice in combined total activity.
+- Do not count the same chapter as two separate completed chapters merely because two formats were used.
+- Preserve separate format-specific statistics where useful.
+
+## 15. Reading Activity
+
+Preserve the approved statistics and reading activity designs.
+
+Connect them to real recorded activity.
+
+Include:
+
+- Reading time.
+- Listening time.
+- Pages read.
+- Chapters completed.
+- Books completed.
+- Daily activity.
+- Weekly activity.
+- Monthly activity.
+- Annual activity.
+- Reading streaks.
+- Reading goals.
+- Genre distribution.
+- Author statistics.
+- Reading calendar.
+- Achievements.
+- Reading history.
+- Reading trends.
+
+Include listening activity from:
+
+- Original audiobooks.
+- Standard TTS.
+- AI Multi-Voice Narration.
+
+Use the correct distinction between actual listening time and audiobook content duration.
+
+Prevent duplicate statistics when synchronizing devices or switching formats.
+
+Use AI to interpret genuine reading statistics and provide personalized reading insights.
+
+## 16. Journal
+
+Preserve the approved Journal interface.
+
+Organize journal entries by book.
+
+Each book should support:
+
+- Notes.
+- Bookmarks.
+- Highlights.
+- Annotations.
+- Quotes.
+- Voice notes.
+- Reviews.
+- Reading reflections.
+- AI-generated summaries.
+
+Bookmarks, highlights and notes must retain their source format and canonical narrative location where reliable alignment exists.
+
+An audiobook bookmark should be able to navigate to the corresponding EPUB or PDF passage.
+
+A saved PDF quote should be able to navigate to the matching audio timestamp where available.
+
+For completed books, support a personalized illustrated review or scrapbook-style journal page based on the user's actual notes, highlights, ratings and reflections.
+
+Keep AI-generated content editable and separate from original user-written content.
+
+Do not fabricate quotations or personal opinions.
+
+Support export and sharing where implemented.
+
+Preserve separate journal entries for different rereading sessions.
+
+## 17. Voice Recorder and speech-to-text
+
+Implement the approved Voice Recorder interface with actual microphone recording.
+
+Support:
+
+- Start recording.
+- Pause.
+- Resume.
+- Stop.
+- Playback.
+- Rename.
+- Delete.
+- Associate recordings with books.
+- Associate recordings with chapters or timestamps.
+- Live speech-to-text.
+- Editable transcription.
+- Save audio only.
+- Save transcription only.
+- Save both.
+- Automatic draft preservation.
+- Recovery after interruptions.
+
+Waveforms must reflect actual recorded audio levels.
+
+Do not use prerecorded animations to imitate microphone activity.
+
+Use AI for optional:
+
+- Grammar correction.
+- Punctuation.
+- Transcript organization.
+- Reflection summaries.
+- Extraction of key observations.
+- Journal draft generation.
+
+Preserve original recordings and transcripts independently of AI-edited versions.
+
+Voice notes created during reading or listening should retain the relevant canonical narrative position.
+
+## 18. Favourites and Trash
+
+Preserve the approved interfaces.
+
+Favourites must synchronize across devices.
+
+Trash must support:
+
+- Recoverable deletion.
+- A 30-day recovery period.
+- Restore.
+- Permanent deletion with confirmation.
+- Clear distinction between removing a book from a shelf, removing a downloaded file and deleting a library record.
+- Preservation of associated data during recoverable deletion.
+
+Removing one attached format must not automatically delete the book or its other formats.
+
+Preserve the shared reading position and valid alignment information when removing a format.
+
+Prevent accidental destructive actions.
+
+## 19. Profile and Settings
+
+Preserve the supplied Profile and Settings designs.
+
+Implement:
+
+- User profile.
+- Avatar.
+- Reading preferences.
+- Theme selection.
+- Accessibility.
+- Notification preferences.
+- Reading goals.
+- Audio preferences.
+- Storage management.
+- Download management.
+- Synchronization status.
+- Account management.
+- Privacy.
+- Data export.
+- Sign out.
+
+### Narration preferences
+
+Include:
+
+- Default TTS voice.
+- Default narration speed.
+- Preferred language.
+- Preferred accent.
+- Default narrator style.
+- Multi-Voice Narration preferences.
+- Expressive narration preferences.
+- Offline narration preferences.
+- Automatic page turning.
+- Synchronized highlighting.
+- Background playback preferences.
+
+### AI preferences
+
+Include:
+
+- AI feature controls.
+- Cloud processing preferences.
+- Voice processing preferences.
+- AI generation usage.
+- Narration generation cost information.
+- Generated audio storage management.
+- Figurine generation preferences.
+- Optional AI processing consent.
+
+### Synchronization settings
+
+Display:
+
+- Last successful synchronization.
+- Pending synchronization operations.
+- Format alignment status.
+- Failed operations.
+- Retry controls.
+- Alignment correction controls where applicable.
+
+Do not display successful synchronization when the backend operation has failed.
+
+## 20. Avatar selection
+
+Use the avatar-selection implementation in the supplied HTML as the primary reference.
+
+Preserve the previously approved character-selection interaction:
+
+- Multidirectional dragging.
+- Smooth movement.
+- Momentum.
+- Automatic centre snapping.
+- Enlarged central character.
+- Smaller surrounding characters.
+- Dynamic character name transitions.
+- Character-specific frames.
+- Glow effects.
+- Custom avatar upload.
+- Frame customization.
+
+The central avatar should visually enlarge to approximately 2.5–3 times its surrounding presentation where appropriate to the reference.
+
+Reproduce the interaction in Flutter using 2D rendering, scaling, gesture handling and animations.
+
+Do not convert this screen into a genuine 3D scene.
+
+## 21. Native widgets
+
+Audit all existing Android and iOS widgets before rebuilding them.
+
+Preserve the approved widget designs and implement actual operating-system widgets rather than in-app previews alone.
+
+Support the approved widget inventory, including:
+
+- Currently reading.
+- Reading progress.
+- Reading streak.
+- Reading goals.
+- Daily pages read.
+- Listening progress.
+- Compact audiobook controls.
+- Expanded audiobook controls.
+- Listening queue.
+- Bookshelf snapshot.
+- Combined reading and listening statistics.
+- Voice note quick access.
+- Speech-to-text quick access.
+- Favourite quote.
+- Reading calendar.
+- TBR preview.
+- Recent journal entry.
+- Reading achievements.
+
+Requirements:
+
+- Real user data.
+- Correct account association.
+- Appropriate refresh behavior.
+- Native deep links.
+- Consistent visual theme.
+- Correct supported widget sizes.
+- No browser redirection when opening a native application destination.
+- No continuous 3D rendering inside widgets.
+
+Reading and listening widgets must use the unified reading position.
+
+Where supported, playback widgets must control the currently active original audiobook, standard TTS or AI Multi-Voice Narration session.
+
+Test iOS widget availability and shared-data capabilities under the intended free-signing and Sideloadly installation method.
+
+Report entitlement or signing restrictions accurately.
+
+Do not claim successful native widget support based only on an in-app widget preview.
+
+## 22. Onboarding — implement last
+
+Do not prioritize onboarding ahead of the main application.
+
+Preserve existing authentication and onboarding functionality during development.
+
+Complete the theme, widgets, navigation and individual application screens first.
+
+Once the main application is approved, return to onboarding using the approved HTML reference and any additional designs supplied by the product owner.
+
+Do not independently redesign the onboarding flow.
+
+Preserve functional requirements for:
+
+- Account creation.
+- Login.
+- Password recovery.
+- Session restoration.
+- Reading preferences.
+- Reading goals.
+- Avatar selection.
+- Sanctuary personalization.
+- Bookshelf customization.
+- Reading reminders.
+- First book selection.
+
+## 23. Backend and database
+
+Retain the existing Railway and Neon infrastructure.
+
+Perform a complete audit before proposing changes.
+
+Maintain the following logical data domains:
+
+1. Authentication.
+2. Book catalogue.
+3. Visual assets.
+4. User libraries.
+5. Bookshelves and collections.
+6. Reading progress.
+7. Reading history.
+8. Statistics.
+9. Bookmarks.
+10. Annotations.
+11. EPUB/PDF metadata.
+12. Audiobook catalogue.
+13. Audiobook progress.
+14. Voice notes and recordings.
+15. Preferences.
+16. Notifications.
+17. Activity.
+
+Maintain consistent identifiers for users, books, editions and associated records.
+
+Do not create 17 separate physical databases merely because there are 17 logical domains.
+
+### 23.1 Unified synchronization data
+
+Extend the existing logical domains to support:
+
+| Data entity | Required information |
+|---|---|
+| Book formats | Book ID, edition ID, format ID, file hash and asset reference |
+| Canonical reading position | User, book, session, chapter, paragraph, sentence and version |
+| PDF anchors | Page number, text offsets and passage coordinates |
+| EPUB anchors | CFI, chapter, paragraph and text offsets |
+| Audiobook anchors | Audio file, chapter and timestamp |
+| Cross-format alignment | Source and destination anchors, confidence and mapping version |
+| TTS configuration | Voice, speed, language and narration preferences |
+| Character voice assignments | Character ID, voice ID, style and approved configuration |
+| Speaker annotations | Source sentence, speaker identity and confidence |
+| Generated narration | Audio asset references, chapter, sentence range and generation status |
+| Narration timing | Sentence or word timestamps linked to source text |
+| AI processing jobs | Job type, status, progress, retries and usage |
+| Sync events | Device, version, operation and timestamp |
+
+These are logical data requirements. Audit the existing schema before creating or modifying tables.
+
+Avoid unnecessary duplication of existing database structures.
+
+### 23.2 Storage requirements
+
+- Booklynn manages its own cloud data.
+- Do not require users to provide personal cloud storage.
+- TBR records should not automatically require full book-file storage.
+- Avoid unnecessary duplication of files and visual assets.
+- Minimize infrastructure and storage costs.
+- Preserve existing user data.
+- Do not modify production databases before auditing and testing proposed changes.
+
+Store authoritative metadata, relationships, progress, preferences and asset references in Neon.
+
+Audit the existing storage architecture before deciding how to retain large binary assets, including:
+
+- PDF files.
+- EPUB files.
+- Original audiobooks.
+- Generated TTS audio.
+- Generated Multi-Voice Narration.
+- Voice recordings.
+- Book cover and spine textures.
+- Figurine meshes.
+- Figurine textures.
+
+Do not introduce additional storage infrastructure without approval.
+
+Use file hashing, caching, compression and deduplication.
+
+Reuse generated narration when the source text, voice configuration and provider settings remain compatible.
+
+Invalidate only affected narration segments when voice assignments or source text change.
+
+Preserve reading history independently of binary file retention.
+
+## 24. Cross-device synchronization
+
+All supported account-associated information must synchronize across devices.
+
+This includes:
+
+- Library records.
+- Attached book formats.
+- Bookshelves.
+- Physical book positions.
+- Book orientations.
+- Shelf decorations.
+- Figurines and their poses.
+- Canonical reading position.
+- PDF reading progress.
+- EPUB reading progress.
+- Original audiobook progress.
+- Standard TTS progress.
+- AI Multi-Voice Narration progress.
+- Cross-format alignment.
+- Character voice assignments.
+- Narration preferences.
+- Generated narration references.
+- Journal entries.
+- Bookmarks.
+- Annotations.
+- Voice recordings and transcriptions.
+- Preferences.
+- Statistics.
+- Favourites.
+- Recoverable deletions.
+
+Support offline operation where appropriate.
+
+Implement safe synchronization retries, conflict handling, versioning, deletion tombstones and account isolation.
+
+Never expose one user's records to another account.
+
+Ensure that intentional backward movement in a book is preserved rather than automatically overwritten by a previously higher progress percentage.
+
+## 25. Animation requirements
+
+Inspect the actual animations in the supplied HTML.
+
+Preserve their visual intent and interaction behavior.
+
+Implement appropriate Flutter animations for:
+
+- Button compression.
+- Card elevation.
+- Screen transitions.
+- Bottom sheets.
+- Dialogs.
+- Progress indicators.
+- Avatar movement.
+- Achievement reveals.
+- Reading interactions.
+- Audio controls.
+- Synchronized text highlighting.
+- Automatic page turning.
+- Format switching.
+- Narration generation progress.
+
+Use genuine 3D animation only within the permitted bookshelf, figurine, physical book viewing and book-moving features.
+
+Animations must be interruptible, responsive and compatible with reduced-motion accessibility settings.
+
+## 26. Performance and quality
+
+Optimize the application for real mobile devices.
+
+Requirements:
+
+- Lazy loading.
+- Image caching.
+- Efficient state management.
+- Optimized 3D assets.
+- Texture caching.
+- Appropriate rendering quality levels.
+- Resource disposal.
+- Offline caching.
+- Network retry handling.
+- Loading states.
+- Empty states.
+- Error states.
+- Permission-denied states.
+- Safe handling of interrupted operations.
+- Efficient audio buffering.
+- Background narration processing.
+- Cached alignment data.
+- Resumable AI generation.
+- Efficient synchronization checkpoints.
+
+Do not sacrifice visual quality unnecessarily.
+
+Do not keep the bookshelf renderer running when the user is on unrelated screens.
+
+Do not keep unnecessary AI processing or narration generation running after cancellation.
+
+## 26A. Central Booklynn AI architecture
+
+AI utilization is a mandatory part of the application.
+
+Implement a centralized AI gateway through the existing Railway backend.
+
+Do not expose AI provider credentials in Flutter.
+
+The AI gateway must support:
+
+- Provider adapters.
+- Model selection.
+- Structured responses.
+- Request validation.
+- Authentication.
+- Usage tracking.
+- Rate limiting.
+- Cost controls.
+- Caching.
+- Retries.
+- Cancellation.
+- Timeouts.
+- Privacy controls.
+- Error handling.
+
+### Required AI capabilities
+
+| AI capability | Purpose |
+|---|---|
+| Book identification | Identify imported and manually entered books |
+| Metadata enrichment | Complete missing book information |
+| Edition intelligence | Verify editions and compatible formats |
+| Cover discovery | Find correct edition artwork |
+| Spine discovery | Locate genuine spine artwork |
+| Image restoration | Extract and normalize photographed spines |
+| Designed spine generation | Produce clearly labelled fallback artwork |
+| Series intelligence | Discover related books and series order |
+| Semantic library search | Search using natural-language instructions |
+| Recommendations | Suggest books based on actual preferences |
+| Shelf arrangement | Organize books using natural-language commands |
+| Interior design | Suggest shelf materials and decorations |
+| Character intelligence | Identify literary character descriptions |
+| 3D figurine generation | Produce genuine realistic figurine assets |
+| Figurine customization | Modify appearance and pose |
+| Conversational placement | Execute validated bookshelf scene operations |
+| OCR | Extract text from scanned PDFs |
+| Chapter recognition | Identify chapters across different formats |
+| Audio transcription | Obtain timestamped audiobook text |
+| Cross-format alignment | Synchronize PDF, EPUB and audio positions |
+| Speaker recognition | Identify dialogue speakers in book text |
+| Character voice assignment | Maintain consistent character voices |
+| Expressive narration | Generate context-aware narration |
+| Multi-Voice Narration | Generate full-cast reading experiences |
+| Speech-to-text | Transcribe voice reflections |
+| Writing assistance | Improve user notes non-destructively |
+| Journal generation | Create summaries from actual reflections |
+| Scrapbook generation | Create illustrated review layouts |
+| Reading insights | Interpret genuine reading statistics |
+| Reading planner | Generate personalized reading plans |
+
+### Context-aware AI actions
+
+Allow users to issue commands such as:
+
+- “Find the next book in this series.”
+- “Organize my bookshelf by spine colour.”
+- “Move all completed books to my completed bookshelf.”
+- “Make this figurine sit on the second shelf with its legs hanging down.”
+- “Find the corresponding audiobook position for this paragraph.”
+- “Read this chapter using different voices for each character.”
+- “Change the protagonist's voice to a deeper voice.”
+- “Regenerate this dialogue with more natural emotion.”
+- “Continue listening from where I stopped reading.”
+- “Create a scrapbook review using my highlights and voice notes.”
+
+AI must retrieve actual authorized application data.
+
+For commands that modify application state:
+
+1. Interpret the request.
+2. Generate a structured operation.
+3. Validate the operation.
+4. Check user permissions.
+5. Preview meaningful changes.
+6. Obtain confirmation for destructive or expensive actions.
+7. Execute the operation through application services.
+8. Persist the result.
+9. Synchronize the result.
+10. Provide accurate feedback.
+
+Do not allow unrestricted AI-generated SQL execution against production Neon.
+
+### Provider selection
+
+Evaluate appropriate providers for:
+
+- Language models.
+- Vision models.
+- Image generation.
+- OCR.
+- Speech recognition.
+- Text-to-speech.
+- Expressive multi-voice narration.
+- Audio-text alignment.
+- 3D asset generation.
+
+Use native and deterministic processing where it is reliable and cost-effective.
+
+Use advanced AI models where their capabilities are genuinely necessary.
+
+Do not select expensive infrastructure or paid providers without presenting their requirements and costs.
+
+Never simulate successful AI functionality when a required provider is unavailable.
+
+## 27. Implementation sequence
+
+Follow this order:
+
+| Phase | Deliverable |
+|---|---|
+| 0 | Repository audit and HTML feature inventory |
+| 1 | Complete theme and design system |
+| 2 | Native widgets and compatibility testing |
+| 3 | Application navigation |
+| 4 | Home |
+| 5 | Library, imports and shared Book Details |
+| 6 | Genuine 3D bookshelves, 360° book visualization and figurines |
+| 7 | PDF and EPUB readers, Audio, standard TTS and AI Multi-Voice Narration |
+| 8 | Unified cross-format synchronization and read-along verification |
+| 9 | Profile |
+| 10 | Reading Activity |
+| 11 | Journal |
+| 12 | Voice Recorder |
+| 13 | Favourites |
+| 14 | Trash |
+| 15 | Settings |
+| 16 | Onboarding |
+| 17 | Final integration and distribution testing |
+
+Implement and verify each phase individually.
+
+AI, backend persistence and synchronization must be incorporated into each relevant feature during development.
+
+Do not postpone all database and AI integration until the final phase.
+
+Do not skip a feature simply because it is difficult to implement.
+
+## 28. Testing and verification
+
+For every implementation phase:
+
+1. Inspect the existing implementation.
+2. Identify missing or incorrect functionality.
+3. Implement the required changes.
+4. Test the affected functionality.
+5. Test related functionality for regressions.
+6. Fix discovered errors.
+7. Verify data persistence.
+8. Verify synchronization where applicable.
+9. Compare the resulting screens with the approved reference.
+10. Document the completed work and remaining limitations.
+
+Run appropriate Flutter analysis, unit tests, widget tests, integration tests, backend tests, migration validation and platform builds.
+
+### 28.1 Bookshelf tests
+
+Test:
+
+- Collision detection.
+- Shelf capacity.
+- Book movement.
+- Cross-shelf movement.
+- Sorting.
+- Mixed orientations.
+- Stacking.
+- Figurine placement.
+- Conversational figurine positioning.
+- Scene persistence.
+- Cross-device restoration.
+- Rendering performance.
+
+### 28.2 Book-opening navigation tests
+
+Verify that:
+
+1. Tapping a Library book opens Book Details directly.
+2. Tapping a Library file opens Book Details directly.
+3. Tapping a physical bookshelf book opens the 3D visualization.
+4. Dragging within the visualization rotates the book through 360 degrees.
+5. The front cover, back cover, spine and page edges are visible.
+6. The Details button opens the shared Book Details screen.
+7. PDF opens the actual PDF reader.
+8. EPUB opens the actual EPUB reader.
+9. Audiobook opens the actual audiobook player.
+10. TTS opens the actual narration controls.
+11. AI Multi-Voice opens the actual narration studio or generated playback.
+12. Returning to the bookshelf preserves the original book placement.
+
+### 28.3 Cross-format synchronization tests
+
+Use a book with compatible PDF, EPUB and audiobook formats.
+
+Test:
+
+- Audiobook to PDF.
+- Audiobook to EPUB.
+- PDF to audiobook.
+- EPUB to audiobook.
+- PDF to EPUB.
+- EPUB to PDF.
+- PDF to standard TTS.
+- Standard TTS to PDF.
+- EPUB to standard TTS.
+- Standard TTS to EPUB.
+- Standard TTS to Multi-Voice.
+- Multi-Voice to standard TTS.
+- Multi-Voice to PDF.
+- Multi-Voice to EPUB.
+- Multi-Voice to original audiobook.
+- Original audiobook to Multi-Voice.
+- Forward chapter navigation.
+- Backward chapter navigation.
+- Seeking within a chapter.
+- Intentional rereading.
+- Automatic page turning.
+- Live synchronized highlighting.
+- Cross-device continuation.
+- Offline continuation.
+- Application restart.
+- Account switching.
+- Incompatible editions.
+- Chapter-level fallback.
+- Manual alignment correction.
+
+Verify that the application navigates to actual corresponding content rather than equal percentages.
+
+### 28.4 TTS and Multi-Voice tests
+
+Verify:
+
+- Actual text extraction.
+- Narration from current position.
+- Voice selection.
+- Playback controls.
+- Speed adjustment.
+- Background playback.
+- Lock-screen controls where supported.
+- Offline native TTS.
+- Character identification.
+- Dialogue speaker assignment.
+- Distinct character voices.
+- Voice consistency across chapters.
+- Narrator voice consistency.
+- Manual voice reassignment.
+- Preview generation.
+- Passage regeneration.
+- Chapter generation.
+- Generated audio caching.
+- Narration cancellation.
+- Provider failure handling.
+- Accurate generation progress.
+- Synchronization with source text.
+- Preservation of voice settings across devices.
+
+Do not mark features as complete merely because their screens exist.
+
+## 29. Development rules
+
+- No unnecessary redesigns.
+- No removal of working features.
+- No fake AI responses.
+- No fabricated statistics.
+- No nonfunctional buttons.
+- No placeholder functionality presented as complete.
+- No hardcoded demonstration accounts in production.
+- No unnecessary backend replacement.
+- No unauthorized production database modifications.
+- No additional 3D screens.
+- No premature onboarding redesign.
+- No unnecessary repository duplication.
+- No fake audiobook playback.
+- No simulated TTS.
+- No single-voice narration falsely presented as Multi-Voice Narration.
+- No invented synchronization positions.
+- No percentage-only cross-format alignment.
+- No unnecessary full-book AI generation.
+- No unauthorized expensive provider usage.
+
+Treat each assigned feature as an end-to-end implementation task.
+
+Investigate, implement, test, audit related functionality, fix regressions, commit and push verified changes to the original Booklynn repository.
+
+Do not repeatedly stop for permission to perform ordinary development steps.
+
+When encountering an external dependency, unavailable provider, signing restriction or hardware-testing requirement, report the exact blocker and distinguish implemented functionality from unverified functionality.
+
+Request approval for destructive operations, significant costs, new infrastructure or unresolved product decisions.
+
+## 30. Final deliverables
+
+Provide:
+
+- Updated original Booklynn source code.
+- Complete Flutter implementation.
+- Android APK.
+- iOS build artifact suitable for the intended sideloading workflow.
+- Native widget implementation and compatibility report.
+- Screen-by-screen comparison against the approved HTML.
+- Bookshelf demonstration recordings.
+- Interactive 360° book visualization demonstration.
+- Realistic figurine generation and placement demonstration.
+- PDF and EPUB reader demonstration.
+- Standard TTS demonstration.
+- AI Multi-Voice Narration demonstration.
+- Bidirectional cross-format synchronization demonstration.
+- Live read-along demonstration.
+- Cross-device synchronization demonstration.
+- AI provider and capability report.
+- Feature completion matrix.
+- Backend and synchronization audit.
+- Neon database and storage audit.
+- Test results.
+- Git commit details.
+- Remaining blockers.
+- Installation instructions.
+
+The final application must be a genuinely functioning native Booklynn application, not simply a visual prototype.
+
+**The supplied HTML is the approved reference for the application. The original bookshelf reference videos and detailed bookshelf requirements supersede the HTML bookshelf implementation. All other approved designs and interactions must be preserved.**
+
+**Library books must open Book Details directly. Bookshelf books must open interactive 360° visualization first, followed by the Details button.**
+
+**PDF, EPUB, original audiobooks, standard TTS and AI Multi-Voice Narration must function as five synchronized modes of one unified reading experience.**
+
+**AI must perform genuine application tasks, including book identification, spine restoration, realistic figurine generation, conversational positioning, narration, cross-format alignment and journal generation.**
