@@ -130,7 +130,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         <div>
           <h2 className="font-editorial text-2xl font-semibold text-[var(--text-heading)]">Library</h2>
           <p className="text-xs text-[var(--text-muted)]">
-            {filteredBooks.length} volumes · Automatic series &amp; edition recognition active
+            {filteredBooks.length} volumes · Imported files stay in this browser
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -181,7 +181,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           <input
             type="file"
             multiple
-            webkitdirectory="true"
+            ref={input => { input?.setAttribute('webkitdirectory', ''); }}
             onChange={handleFileChange}
             className="hidden"
           />
@@ -354,10 +354,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               <div
                 key={b.id}
                 onClick={() => onOpenBookDetails(b.id)}
-                className="clay-surface p-3 flex flex-col justify-between space-y-2.5 cursor-pointer hover:translate-y-[-1px] transition-transform"
+                className="clay-surface min-w-0 p-3 flex flex-col space-y-2.5 cursor-pointer hover:translate-y-[-1px] transition-transform"
               >
                 <div
-                  className="book-25d relative w-full h-40 flex flex-col justify-between p-2.5 text-[#FBF8F3]"
+                  className="book-25d relative w-full overflow-hidden h-40 flex flex-col justify-between p-2.5 text-[#FBF8F3]"
                   style={{ background: b.color }}
                 >
                   {b.coverUrl ? (
@@ -378,7 +378,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   )}
                 </div>
 
-                <div className="space-y-0.5">
+                <div className="space-y-0.5 flex-1 min-w-0">
                   <p className="font-editorial font-semibold text-sm text-[var(--text-heading)] truncate">{b.title}</p>
                   <p className="text-[11px] text-[var(--text-muted)] truncate">{b.author}</p>
                   {b.series ? (
@@ -401,7 +401,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-1 border-t border-[var(--warm-border)]">
+                <div className="flex items-center flex-wrap gap-1 justify-between pt-1 border-t border-[var(--warm-border)]">
                   <button
                     type="button"
                     onClick={(e) => {

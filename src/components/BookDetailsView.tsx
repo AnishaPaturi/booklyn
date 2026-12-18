@@ -1,3 +1,4 @@
+import { useNarration } from '../useNarration';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -17,6 +18,8 @@ import {
 import type { BookRecord, BookStatus, SeriesDetailRecord, SpineAcquisitionData } from '../types.ts';
 
 interface BookDetailsViewProps {
+  account: string;
+  pauseAudio: () => void;
   book: BookRecord;
   cachedSeries?: SeriesDetailRecord;
   activeAudioId: string | null;
@@ -37,7 +40,7 @@ interface BookDetailsViewProps {
 const MODE_LIST = ['PDF', 'EPUB', 'Audiobook', 'Standard TTS', 'AI Multi-Voice'] as const;
 
 export const BookDetailsView: React.FC<BookDetailsViewProps> = ({
-  book,
+  book, account, pauseAudio,
   cachedSeries,
   activeAudioId,
   onBack,
@@ -52,9 +55,10 @@ export const BookDetailsView: React.FC<BookDetailsViewProps> = ({
   const [notesDraft, setNotesDraft] = useState(book.notes || '');
   const [reviewDraft, setReviewDraft] = useState(book.userReview || '');
   const [readerOpen, setReaderOpen] = useState<'PDF' | 'EPUB' | null>(null);
-  const [ttsSpeaking, setTtsSpeaking] = useState(false);
-  const [ttsRate, setTtsRate] = useState(1.0);
-  const [multiVoiceOpen, setMultiVoiceOpen] = useState(false);
+  const narration = useNarration(account, book, pauseAudio);
+  const ttsSpeaking = narration.mode === 'standard';
+  const multiVoiceOpen = narration.mode === 'cast';
+  const { rate: ttsRate, setRate: setTtsRate } = narration;
   const [spineBusy, setSpineBusy] = useState(false);
   const [recognizingSeries, setRecognizingSeries] = useState(false);
 
@@ -66,35 +70,8 @@ export const BookDetailsView: React.FC<BookDetailsViewProps> = ({
     setReviewDraft(book.userReview || '');
   }, [book.id, book.notes, book.userReview]);
 
-  useEffect(() => {
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
-
   const pct = Math.min(100, Math.round((book.currentPage / Math.max(1, book.pages)) * 100));
   const isAudioPlaying = activeAudioId === book.id;
-
-  const handleToggleTts = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    if (ttsSpeaking) {
-      window.speechSynthesis.cancel();
-      setTtsSpeaking(false);
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const textToRead = `${book.title}, by ${book.author}. ${
-      book.backCoverText || book.notes || 'Reading in your Booklynn sanctuary.'
-    }`;
-    const utter = new SpeechSynthesisUtterance(textToRead);
-    utter.rate = ttsRate;
-    utter.onend = () => setTtsSpeaking(false);
-    utter.onerror = () => setTtsSpeaking(false);
-    setTtsSpeaking(true);
-    window.speechSynthesis.speak(utter);
-  };
 
   const handleSpineMethod = async (method: 'auto' | 'photo' | 'upload' | 'designed', file?: File) => {
     setSpineBusy(true);
@@ -260,7 +237,7 @@ export const BookDetailsView: React.FC<BookDetailsViewProps> = ({
 
         {/* 5 Synchronized Reading / Listening Modes */}
         <div className="space-y-2 pt-2 border-t border-[var(--warm-border)]">
-          <p className="text-xs font-semibold text-[var(--text-heading)]">Synchronized Reading &amp; Audio Modes</p>
+          <p className="text-xs font-semibold text-[var(--text-heading)]">Reading &amp; Audio Modes</p>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {MODE_LIST.map((m) => {
               const active =
@@ -274,8 +251,8 @@ export const BookDetailsView: React.FC<BookDetailsViewProps> = ({
                   onClick={() => {
                     if (m === 'PDF' || m === 'EPUB') setReaderOpen(m);
                     if (m === 'Audiobook') onToggleAudio(book.id);
-                    if (m === 'Standard TTS') handleToggleTts();
-                    if (m === 'AI Multi-Voice') setMultiVoiceOpen((v) => !v);
+                    if (m === 'Standard TTS') void narration.toggle();
+                    if (m === 'AI Multi-Voice') void narration.toggle(true);
                   }}
                   className={`py-2.5 px-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5 min-h-[42px] ${
                     active ? 'clay-walnut-press' : 'clay-press'
@@ -291,9 +268,9 @@ export const BookDetailsView: React.FC<BookDetailsViewProps> = ({
             })}
           </div>
 
-          {ttsSpeaking && (
+          {narration.mode && (
             <div className="clay-sage rounded-2xl p-3 flex items-center justify-between text-xs">
-              <span className="font-medium">Standard TTS Reading Aloud ({ttsRate}x)</span>
+              <span className="font-medium">Reading aloud ({ttsRate}x)</span>
               <div className="flex items-center gap-2">
                 {[0.85, 1.0, 1.25, 1.5].map((r) => (
                   <button
@@ -311,17 +288,8 @@ export const BookDetailsView: React.FC<BookDetailsViewProps> = ({
             </div>
           )}
 
-          {multiVoiceOpen && (
-            <div className="clay-lavender rounded-2xl p-3.5 space-y-2 text-xs">
-              <div className="flex items-center justify-between">
-                <p className="font-semibold text-[var(--text-heading)]">AI Multi-Voice Cast Profile</p>
-                <span className="font-mono-stat text-[10px]">Synced at page {book.currentPage}</span>
-              </div>
-              <p className="text-[var(--text-muted)]">
-                Narrator Voice: Warm British Baritone · Dialogue Voices: 3 Character Profiles Assigned.
-              </p>
-            </div>
-          )}
+          <p role="status" className="text-xs">{narration.message}</p>
+          {narration.mode && <button className="clay-press px-3 py-2 text-xs" onClick={narration.stop}>Stop narration</button>}
         </div>
       </div>
 

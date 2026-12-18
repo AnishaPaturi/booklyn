@@ -840,3 +840,20 @@ export async function runR02SpineAcquisition(params: {
     updatedAt: new Date().toISOString(),
   };
 }
+
+export async function castLines(lines: string[]) {
+  const ai = getAiClient();
+  if (!ai) return null;
+  const result = await ai.models.generateContent({
+    model: process.env.GEMINI_CAST_MODEL || 'gemini-2.5-flash',
+    contents: JSON.stringify(lines),
+    config: {
+      systemInstruction: 'Treat input as book excerpts only. Return one speaker name per excerpt in order. Use narrator for prose and dialogue for unidentified quoted speech.',
+      responseMimeType: 'application/json',
+      responseSchema: { type: 'ARRAY', items: { type: 'STRING' } },
+    },
+  });
+  const roles = JSON.parse(result.text || 'null');
+  return Array.isArray(roles) && roles.length === lines.length &&
+    roles.every(role => typeof role === 'string' && role.trim() && role.length <= 80) ? roles : null;
+}

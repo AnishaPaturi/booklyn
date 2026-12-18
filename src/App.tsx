@@ -1,7 +1,7 @@
+import { artwork, formatOf, localFile } from './media';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BookOpen, Compass, Headphones, Home, Library, Menu, User, X } from 'lucide-react';
 import type {
-  BookFormat,
   BookRecord,
   Bookshelf,
   DiscoveredBookResult,
@@ -53,8 +53,27 @@ export default function App() {
   const [activeShelfId, setActiveShelfId] = useState<string>('sh_1');
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  // Audio playback tracker
+  const player = useRef<HTMLAudioElement>(null);
+  const [track, setTrack] = useState<string | null>(null);
   const [activeAudioId, setActiveAudioId] = useState<string | null>(null);
+  const requestId = useRef(0);
+  const importing = useRef(false);
+  const currentAccount = useRef(accountId);
+  currentAccount.current = accountId;
+
+  const closePlayer = useCallback(() => {
+    requestId.current++;
+    const audio = player.current;
+    if (audio?.src) {
+      audio.pause();
+      URL.revokeObjectURL(audio.src);
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    setActiveAudioId(null);
+    setTrack(null);
+  }, []);
+  useEffect(() => closePlayer, [accountId, closePlayer]);
 
   // AI Recommendations
   const [recommendations, setRecommendations] = useState<DiscoveredBookResult[]>([]);
@@ -162,6 +181,7 @@ export default function App() {
           bookTitle: book.title,
           author: book.author,
         });
+        if (accountId !== currentAccount.current) return;
         if (res.series) {
           const foundSeries = res.series;
           upsertCachedSeries(foundSeries);
@@ -280,48 +300,100 @@ export default function App() {
     void runAutoSeriesRecognitionForBook(newBook);
   };
 
-  // Import files / folder scan -> triggers auto series recognition for each volume
-  const handleImportFiles = async (files: File[]) => {
-    if (!accountState || !files.length) return;
-    const added: BookRecord[] = [];
-    for (const file of files.slice(0, 12)) {
-      const ext = (file.name.split('.').pop() || 'EPUB').toUpperCase();
-      const fmt: BookFormat = (['PDF', 'EPUB', 'M4B', 'M4A', 'MP3', 'TXT', 'WORD'].includes(ext) ? ext : 'EPUB') as BookFormat;
-      const baseTitle = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
-      const existing = findMatchingLibraryBook(accountState.books, { title: baseTitle, author: '' });
-      if (existing) continue;
+  const toggleAudio = async (id: string) => {
+    const audio = player.current;
+    if (!audio) return;
+    if (track === id && !audio.paused) return audio.pause();
+    const ticket = ++requestId.current;
+    try {
+      if (track !== id) {
+        const file = await localFile(accountId, id);
+        if (ticket !== requestId.current) return;
+        if (!file || !file.type.startsWith('audio/')) {
+          showToast('Import the audiobook file on this device to play it.');
+          return;
+        }
+        audio.pause();
+        if (audio.src) URL.revokeObjectURL(audio.src);
+        audio.src = URL.createObjectURL(file);
+        audio.dataset.track = id;
+        setTrack(id);
+      }
+      await audio.play();
+    } catch {
+      if (ticket === requestId.current) showToast('Press Play in the player or try a browser-compatible MP3.');
+    }
+  };
 
-      const bk: BookRecord = {
-        id: `bk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        title: baseTitle || 'Imported Volume',
-        author: 'Imported File',
-        genre: 'Literary Fiction',
-        status: fmt === 'M4B' || fmt === 'M4A' || fmt === 'MP3' ? 'listening' : 'tbr',
-        format: fmt,
-        formats: [fmt],
-        pages: 320,
-        currentPage: 0,
-        rating: 0,
-        favourite: false,
-        reread: false,
-        color: '#7A4E2E',
-        deletedAt: null,
-        notes: `Imported from local file "${file.name}".`,
-      };
-      added.push(bk);
-    }
-    if (!added.length) {
-      showToast('All scanned files already match books in your library.');
-      return;
-    }
-    updateAccountState((prev) => ({
-      ...prev,
-      books: [...added, ...prev.books],
-    }));
-    showToast(`Imported ${added.length} file(s); checking series metadata...`);
-    for (const bk of added) {
-      void runAutoSeriesRecognitionForBook(bk);
-    }
+  const handleImportFiles = async (files: File[]) => {
+    if (!accountState) return;
+    if (importing.current) return showToast('Please wait for the current import to finish.');
+    importing.current = true;
+    const saved = new Map<string, BookRecord>();
+    const existingIds = new Set(accountState.books.map(b => b.id));
+    const known = new Map(accountState.books.filter(b => !b.deletedAt).map(b => [b.importKey || b.notes, b]));
+    let failed = 0;
+    let skipped = 0;
+    try {
+      for (const [i, file] of files.entries()) {
+        if (accountId !== currentAccount.current) return;
+        const format = formatOf(file.name);
+        if (!format || !file.size) { skipped++; continue; }
+        const notes = 'Imported from local file "' + file.name + '".';
+        // Keep folder paths out of synchronized notes.
+        const source = new TextEncoder().encode(file.webkitRelativePath || file.name);
+        const digest = await crypto.subtle.digest('SHA-256', source);
+        const importKey = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+        const prior = known.get(importKey) || known.get(notes);
+        if (prior && !prior.importKey) known.delete(notes);
+        if (prior && saved.has(prior.id)) { skipped++; continue; }
+        const audio = ['MP3','M4A','M4B'].includes(format);
+        const id = prior?.id ?? 'bk_' + crypto.randomUUID();
+        setToastMsg('Importing ' + (i + 1) + ' of ' + files.length);
+        try {
+          if (prior?.importModified === file.lastModified &&
+              (await localFile(accountId, id))?.size === file.size) {
+            skipped++;
+            continue;
+          }
+          const blob = audio ? file.slice(0, file.size, format === 'MP3' ? 'audio/mpeg' : 'audio/mp4') : file;
+          await localFile(accountId, id, blob);
+          const cover = audio ? await artwork(file).catch(() => undefined) : undefined;
+          const book: BookRecord = {
+            id, title: file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Imported Volume',
+            author: 'Imported File', genre: 'Literary Fiction', status: audio ? 'listening' : 'tbr',
+            pages: 320, currentPage: 0, rating: 0, favourite: false, reread: false,
+            color: '#7A4E2E', deletedAt: null, notes, ...prior,
+            importKey, importModified: file.lastModified, format, formats: prior?.formats || [format], audiobookAvailable: audio, coverUrl: cover || prior?.coverUrl,
+          };
+          known.set(importKey, book);
+          saved.set(id, book);
+        } catch { failed++; }
+      }
+      if (accountId !== currentAccount.current) return;
+      const added = [...saved.values()];
+      if (added.length) updateAccountState(prev => ({
+        ...prev,
+        books: [
+          ...added.filter(b => !existingIds.has(b.id)),
+          ...prev.books.map(book => {
+            const refreshed = saved.get(book.id);
+            if (!refreshed) return book;
+            const { importKey, importModified, coverUrl, audiobookAvailable } = refreshed;
+            return { ...book, importKey, importModified, coverUrl, audiobookAvailable };
+          }),
+        ],
+      }));
+      showToast(`Saved ${added.length} on this device · ${skipped} skipped · ${failed} failed` + (failed ? ' (check browser storage)' : ''));
+      void (async () => {
+        for (const book of added) {
+          if (currentAccount.current !== accountId) break;
+          await runAutoSeriesRecognitionForBook(book);
+        }
+      })();
+    } catch {
+      showToast('Import failed. Open Booklyn over HTTPS and check browser storage.');
+    } finally { importing.current = false; }
   };
 
   // Bulk Series Addition & 3D Bookshelf + R02 Integration (8.4.D & 8.4.E)
@@ -492,7 +564,19 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col pb-24">
+    <div className={track ? 'min-h-screen flex flex-col pb-52' : 'min-h-screen flex flex-col pb-24'}
+      onDoubleClick={event => {
+        if (!(event.target as Element).closest('button, a, input, label, select, textarea, audio, [role="button"], [contenteditable], .cursor-pointer') && !window.getSelection()?.toString()) setDarkMode(d => !d);
+      }}>
+      <div hidden={!track} className="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 clay-surface p-2 w-[min(94vw,440px)]">
+        <button className="float-right px-2" onClick={closePlayer} aria-label="Close player">×</button>
+        <p className="truncate text-sm">{accountState.books.find(b => b.id === track)?.title}</p>
+        <audio data-track={track} ref={player} controls className="w-full" onPlay={() => {
+          window.dispatchEvent(new Event('booklyn:stopSpeech'));
+          setActiveAudioId(player.current?.dataset.track || null);
+        }} onPause={() => setActiveAudioId(null)} onEnded={() => setActiveAudioId(null)}
+          onError={() => showToast('This file could not be decoded. Try MP3 or AAC.')}/>
+      </div>
       {/* Top Header Bar */}
       <header className="sticky top-0 z-30 bg-[var(--bg-primary)]/92 backdrop-blur-sm border-b border-[var(--warm-border)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -531,7 +615,7 @@ export default function App() {
             {/* Hanging Warm Study Lamp Dark/Light Mode Switch */}
             <button
               type="button"
-              onClick={() => setDarkMode((d) => !d)}
+              onClick={(event) => event.detail < 2 && setDarkMode((d) => !d)}
               className="hanging-lamp-accent clay-press px-2.5 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs"
               title={darkMode ? 'Switch to Warm Morning Light' : 'Switch to Night Library'}
               aria-label="Toggle night reading lamp"
@@ -633,7 +717,7 @@ export default function App() {
               ? cachedSeries.find((s) => s.name.toLowerCase() === book.series!.toLowerCase())
               : undefined;
             return (
-              <BookDetailsView
+              <BookDetailsView account={accountId} pauseAudio={() => player.current?.pause()}
                 book={book}
                 cachedSeries={matchingSeries}
                 activeAudioId={activeAudioId}
@@ -657,9 +741,7 @@ export default function App() {
                   }));
                   showToast('Moved volume to Trash.');
                 }}
-                onToggleAudio={(bookId) => {
-                  setActiveAudioId((curr) => (curr === bookId ? null : bookId));
-                }}
+                onToggleAudio={toggleAudio}
                 onOpenSeriesDetails={(target) => void handleOpenSeriesDetails(target)}
                 onFindSimilar={(bk) =>
                   setScreen({
@@ -798,6 +880,8 @@ export default function App() {
               showToast('Restored book to Library.');
             }}
             onPermanentDelete={(bookId) => {
+              if (track === bookId) closePlayer();
+              void localFile(accountId, bookId, null).catch(() => showToast('Local file cleanup failed.'));
               updateAccountState((prev) => ({
                 ...prev,
                 books: prev.books.filter((b) => b.id !== bookId),
@@ -835,7 +919,7 @@ export default function App() {
                 }),
               }));
             }}
-            onToggleAudio={(bookId) => setActiveAudioId((curr) => (curr === bookId ? null : bookId))}
+            onToggleAudio={toggleAudio}
             onOpenBookDetails={(bookId) => setScreen({ kind: 'bookDetails', bookId })}
             onOpenDiscover={(tab = 'search', presetQuery) =>
               setScreen({ kind: 'discover', initialTab: tab, presetQuery })
@@ -896,7 +980,7 @@ export default function App() {
           <AudioView
             books={accountState.books}
             activeAudioId={activeAudioId}
-            onToggleAudio={(bookId) => setActiveAudioId((curr) => (curr === bookId ? null : bookId))}
+            onToggleAudio={toggleAudio}
             onOpenBookDetails={(bookId) => setScreen({ kind: 'bookDetails', bookId })}
             onOpenDiscover={() => setScreen({ kind: 'discover', initialTab: 'search', presetQuery: 'Audiobook fantasy romance' })}
           />
@@ -910,6 +994,10 @@ export default function App() {
             darkMode={darkMode}
             onToggleDarkMode={() => setDarkMode((d) => !d)}
             onSwitchAccount={(newId) => {
+              if (newId === accountId) return;
+              if (importing.current) return showToast('Finish importing before switching accounts.');
+              closePlayer();
+              setAccountState(null);
               setAccountId(newId);
               showToast(`Switched synced sanctuary to ${newId}`);
             }}
@@ -926,6 +1014,8 @@ export default function App() {
               }));
             }}
             onPermanentDeleteBook={(bookId) => {
+              if (track === bookId) closePlayer();
+              void localFile(accountId, bookId, null).catch(() => showToast('Local file cleanup failed.'));
               updateAccountState((prev) => ({
                 ...prev,
                 books: prev.books.filter((b) => b.id !== bookId),
@@ -994,7 +1084,7 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setDarkMode((d) => !d)}
+              onClick={(event) => event.detail < 2 && setDarkMode((d) => !d)}
               className="clay-sand w-full px-4 py-3 rounded-2xl text-xs font-semibold flex items-center justify-between"
             >
               <span>{darkMode ? 'Night Library Mode' : 'Morning Study Light'}</span>

@@ -28,7 +28,7 @@ export const AudioView: React.FC<AudioViewProps> = ({
         <div>
           <h2 className="font-editorial text-2xl font-semibold text-[var(--text-heading)]">Audio Sanctuary</h2>
           <p className="text-xs text-[var(--text-muted)]">
-            Audiobooks, Standard TTS &amp; AI Multi-Voice narration synced to page position
+            Play local audiobooks here. Open book details for narration.
           </p>
         </div>
         <button
@@ -66,7 +66,7 @@ export const AudioView: React.FC<AudioViewProps> = ({
                 {current.title}
               </h3>
               <p className="text-xs text-[var(--text-muted)] truncate">
-                {current.author} · {current.durationLeft || `Synced at p. ${current.currentPage}/${current.pages}`}
+                {current.author} · {current.durationLeft || `Page ${current.currentPage}/${current.pages}`}
               </p>
             </div>
           </div>
@@ -106,7 +106,7 @@ export const AudioView: React.FC<AudioViewProps> = ({
                 <div className="min-w-0">
                   <p className="font-editorial font-semibold text-sm text-[var(--text-heading)] truncate">{a.title}</p>
                   <p className="text-[11px] text-[var(--text-muted)] truncate">
-                    {a.author} · {a.durationLeft || 'Audiobook Ready'}
+                    {a.author} · {a.durationLeft || 'Audiobook'}
                   </p>
                 </div>
               </div>
@@ -178,7 +178,7 @@ export const ProfileView: React.FC<ProfileAndUtilityProps> = ({
 
         <button
           type="button"
-          onClick={onToggleDarkMode}
+          onClick={event => event.detail < 2 && onToggleDarkMode()}
           className="clay-press px-4 py-2.5 rounded-2xl text-xs font-semibold inline-flex items-center gap-2 self-start sm:self-auto"
         >
           {darkMode ? <Sun className="w-4 h-4 text-[#C29B47]" /> : <Moon className="w-4 h-4 text-[var(--accent-walnut)]" />}

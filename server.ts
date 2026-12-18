@@ -13,6 +13,7 @@ import {
   saveCachedSeries,
 } from './server/store.ts';
 import {
+  castLines,
   discoverBooksWithAI,
   discoverSeriesCompleteWithAI,
   generatePersonalizedRecommendations,
@@ -26,6 +27,18 @@ const PORT = 3000;
 async function startServer(): Promise<void> {
   const app = express();
   app.use(express.json({ limit: '12mb' }));
+
+  app.post('/api/cast', async (req, res) => {
+    const lines = req.body?.lines;
+    if (!Array.isArray(lines) || !lines.length || lines.length > 16 ||
+        lines.some(line => typeof line !== 'string' || line.length > 200)) {
+      res.sendStatus(400);
+      return;
+    }
+    const roles = await castLines(lines).catch(() => null);
+    if (roles) res.json(roles);
+    else res.sendStatus(503);
+  });
 
   const getAccountId = (req: Request): string => {
     const headerId = req.header('x-booklynn-account');

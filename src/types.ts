@@ -23,6 +23,8 @@ export interface SpineAcquisitionData {
 }
 
 export interface BookRecord {
+  importKey?: string;
+  importModified?: number;
   id: string;
   title: string;
   author: string;
